@@ -2697,6 +2697,7 @@ Vector<String> GDScriptLanguage::get_reserved_words() const {
 		"static",
 		"trait", // Reserved for potential future use.
 		"var",
+		"interface",
 		// Other keywords.
 		"await",
 		"breakpoint",

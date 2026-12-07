@@ -1930,7 +1930,7 @@ void EditorInterfacePicker::_update_resource() {
 	// Update the button text/icon if property is a Node
 	if (edited_node != nullptr) {
 		get_assign_button()->set_text(edited_node->get_name());
-		get_assign_button()->set_icon(EditorNode::get_singleton()->get_object_icon(edited_node, SNAME("Node")));
+		get_assign_button()->set_button_icon(EditorNode::get_singleton()->get_object_icon(edited_node, SNAME("Node")));
 		get_assign_button()->set_tooltip_text("");
 	}
 }
