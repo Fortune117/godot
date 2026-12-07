@@ -488,7 +488,7 @@ void EditorResourcePicker::_edit_menu_cbk(int p_which) {
 			if (resource_owner) {
 				quick_open->popup_dialog_for_property(base_types, resource_owner, property_path, callable_mp(this, &EditorResourcePicker::_file_selected));
 			} else {
-				quick_open->popup_dialog(base_types, callable_mp(this, &EditorResourcePicker::_file_selected, interface_type_hint_string));
+				quick_open->popup_dialog(base_types, callable_mp(this, &EditorResourcePicker::_file_selected), false, interface_type_hint_string);
 			}
 
 		} break;

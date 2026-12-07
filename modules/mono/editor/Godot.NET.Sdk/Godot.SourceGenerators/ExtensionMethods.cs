@@ -278,6 +278,13 @@ namespace Godot.SourceGenerators
             }
         }
 
+        public static string NameWithTypeParameters(this INamedTypeSymbol symbol)
+        {
+           return symbol.IsGenericType && symbol.TypeParameters.Length > 0 ?
+                   string.Concat(symbol.Name, "<", string.Join(", ", symbol.TypeParameters), ">") :
+                    symbol.Name;
+        }
+
         public static string SanitizeQualifiedNameForUniqueHint(this string qualifiedName)
             => qualifiedName
                 // AddSource() doesn't support @ prefix

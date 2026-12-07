@@ -12,6 +12,10 @@ namespace Godot.SourceGenerators
     [Generator]
     public class ScriptInterfacesGenerator : ISourceGenerator
     {
+        private static readonly SymbolDisplayFormat NameWithTypeParametersFormat = new(
+            genericsOptions: SymbolDisplayGenericsOptions.IncludeTypeParameters
+        );
+
         public void Execute(GeneratorExecutionContext context)
         {
             if (context.IsGodotSourceGeneratorDisabled("ScriptInterfaces"))

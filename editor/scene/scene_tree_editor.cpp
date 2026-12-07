@@ -2280,6 +2280,10 @@ void SceneTreeEditor::set_update_when_invisible(bool p_enable) {
 	_update_tree();
 }
 
+void SceneTreeEditor::set_interface_hint_string(const String &p_hint) {
+	interface_hint_string = p_hint;
+}
+
 void SceneTreeEditor::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("_update_tree"), &SceneTreeEditor::_update_tree, DEFVAL(false)); // Still used by UndoRedo.
 
@@ -2459,6 +2463,50 @@ void SceneTreeDialog::set_valid_types(const Vector<StringName> &p_valid) {
 		_update_valid_type_icons();
 	}
 }
+
+void SceneTreeDialog::set_interface_hint_string(const String &p_valid) {
+	if (p_valid.is_empty()) {
+		return;
+	}
+
+	tree->set_interface_hint_string(p_valid);
+
+	HBoxContainer *hbox = memnew(HBoxContainer);
+	content->add_child(hbox);
+	content->move_child(hbox, 0);
+
+	{
+		Label *label = memnew(Label);
+		hbox->add_child(label);
+		label->set_text(TTR("Allowed:"));
+	}
+
+	Vector<String> interfaces = p_valid.split(",").slice(1);
+
+	HFlowContainer *hflow = memnew(HFlowContainer);
+	hbox->add_child(hflow);
+	hflow->set_h_size_flags(Control::SIZE_EXPAND_FILL);
+
+	for (const StringName type : interfaces) {
+		HBoxContainer *hb = memnew(HBoxContainer);
+		hflow->add_child(hb);
+
+		TextureRect *trect = memnew(TextureRect);
+		hb->add_child(trect);
+		trect->set_expand_mode(TextureRect::EXPAND_IGNORE_SIZE);
+		trect->set_stretch_mode(TextureRect::STRETCH_KEEP_ASPECT_CENTERED);
+		trect->set_meta("icon", EditorNode::get_singleton()->get_class_icon("Node")); // TODO: Create new icon for interfaces.
+		valid_type_icons.push_back(trect);
+
+		Label *label = memnew(Label);
+		hb->add_child(label);
+		label->set_text(type);
+		label->set_auto_translate(false);
+	}
+
+	show_all_nodes->show();
+}
+
 
 void SceneTreeDialog::_notification(int p_what) {
 	switch (p_what) {

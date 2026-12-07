@@ -328,7 +328,7 @@ namespace Godot.SourceGenerators
                 MarshalType.GodotObjectInterface =>
                     source.Append(
                         "(", typeSymbol.FullQualifiedNameIncludeGlobal(), ")",
-                        VariantUtils, ".ConvertTo<global::Godot.GodotObject>(", inputExpr, ")"),
+                        VariantUtils, ".ConvertTo<global::Godot.GodotObject>("),
                 _ => source.Append(VariantUtils, ".ConvertTo<",
                     typeSymbol.FullQualifiedNameIncludeGlobal(), ">("),
             };
@@ -371,7 +371,7 @@ namespace Godot.SourceGenerators
                     source.Append(VariantUtils, ".CreateFromArray("),
                 // Interfaces need to be casted to GodotObject
                 MarshalType.GodotObjectInterface =>
-                    source.Append(VariantUtils, ".CreateFrom((global::Godot.GodotObject)", inputExpr, ")"),
+                    source.Append(VariantUtils, ".CreateFrom((global::Godot.GodotObject)"),
                 _ => source.Append(VariantUtils, ".CreateFrom<", typeSymbol.FullQualifiedNameIncludeGlobal(), ">("),
             };
         }
@@ -407,7 +407,7 @@ namespace Godot.SourceGenerators
                         ((INamedTypeSymbol)typeSymbol).TypeArguments[0].FullQualifiedNameIncludeGlobal(), ">()"),
                 // We need a special case for interfaces as it fails during recompilation
                 MarshalType.GodotObjectInterface =>
-                    source.Append(inputExpr, ".AsGodotObject() as ", typeSymbol.FullQualifiedNameIncludeGlobal()),
+                    source.Append(".AsGodotObject() as ", typeSymbol.FullQualifiedNameIncludeGlobal()),
                 _ => source.Append(".As<", typeSymbol.FullQualifiedNameIncludeGlobal(), ">()")
             };
         }
@@ -432,7 +432,7 @@ namespace Godot.SourceGenerators
                 MarshalType.GodotGenericDictionary or MarshalType.GodotGenericArray =>
                     source.Append("global::Godot.Variant.CreateFrom("),
                 MarshalType.GodotObjectInterface =>
-                    source.Append("global::Godot.Variant.From((global::Godot.GodotObject)", inputExpr, ")"),
+                    source.Append("global::Godot.Variant.From((global::Godot.GodotObject)"),
                 _ => source.Append("global::Godot.Variant.From<",
                     typeSymbol.FullQualifiedNameIncludeGlobal(), ">(")
             };
