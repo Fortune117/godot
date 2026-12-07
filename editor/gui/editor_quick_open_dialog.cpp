@@ -150,11 +150,11 @@ String EditorQuickOpenDialog::get_dialog_title(const Vector<StringName> &p_base_
 	return vformat(TTR("Select %s"), p_base_types[0]);
 }
 
-void EditorQuickOpenDialog::popup_dialog(const Vector<StringName> &p_base_types, const Callable &p_item_selected_callback, bool p_allow_type_switching) {
+void EditorQuickOpenDialog::popup_dialog(const Vector<StringName> &p_base_types, const Callable &p_item_selected_callback, bool p_allow_type_switching, const String &p_interface_hint) {
 	ERR_FAIL_COND(p_base_types.is_empty());
 	ERR_FAIL_COND(!p_item_selected_callback.is_valid());
 
-	_popup_dialog(p_base_types, p_item_selected_callback, p_allow_type_switching);
+	_popup_dialog(p_base_types, p_item_selected_callback, p_allow_type_switching, nullptr, StringName::EMPTY, false, p_interface_hint);
 }
 
 void EditorQuickOpenDialog::popup_dialog_for_instantiating_scenes(const Callable &p_item_selected_callback) {
@@ -188,13 +188,14 @@ void EditorQuickOpenDialog::ok_pressed() {
 	hide();
 }
 
-void EditorQuickOpenDialog::_popup_dialog(const Vector<StringName> &p_base_types, const Callable &p_item_selected_callback, bool p_allow_type_switching, Object *p_object, const StringName &p_property, bool p_instantiating) {
+void EditorQuickOpenDialog::_popup_dialog(const Vector<StringName> &p_base_types, const Callable &p_item_selected_callback, bool p_allow_type_switching, Object *p_object, const StringName &p_property, bool p_instantiating, const String &p_interface_hint) {
 	// The arguments are expected to be correct. The validation should be done in calling methods.
 	property_object = p_object;
 	property_path = p_property;
 	item_selected_callback = p_item_selected_callback;
 	allow_type_switching = p_allow_type_switching;
 	is_cycling_items = false;
+	interface_hint_string = p_interface_hint;
 	container->set_instantiating_mode(p_instantiating);
 
 	if (property_object) {
