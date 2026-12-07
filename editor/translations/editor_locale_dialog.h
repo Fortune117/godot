@@ -31,6 +31,7 @@
 #pragma once
 
 #include "scene/gui/dialogs.h"
+#include "scene/gui/tree.h"
 
 class Button;
 class HBoxContainer;
@@ -66,6 +67,8 @@ class EditorLocaleDialog : public ConfirmationDialog {
 	bool locale_set = false;
 	bool updating_lists = false;
 
+	String interface_hint_string;
+
 protected:
 	void _notification(int p_what);
 	static void _bind_methods();
@@ -85,6 +88,7 @@ protected:
 public:
 	EditorLocaleDialog();
 
+	void popup_dialog(const String &p_base, bool p_enable_multi = false, bool p_dontclear = false, const String &p_interface_hint = String());
 	void set_locale(const String &p_locale);
 	void popup_locale_dialog();
 };
